@@ -1,12 +1,16 @@
 <div id="<%= dom_id reservation %>">
   <div>
-    <strong>User:</strong>
-    <%= reservation.user_id %>
+    <strong>Email:</strong>
+    <%= reservation.user.email_address %>
   </div>
 
   <div>
-    <strong>Book copy:</strong>
-    <%= reservation.book_copy_id %>
+    <strong>Book:</strong>
+    <%= reservation.book_copy.book.name %>
   </div>
 
+  <div>
+    <strong>Copy status:</strong>
+    <%= reservation.book_copy.status %>
+  </div>
 </div>

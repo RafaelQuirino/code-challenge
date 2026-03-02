@@ -3,10 +3,11 @@ Rails.application.routes.draw do
   resources :passwords, param: :token
   resources :book_copies
   resources :books do
-    resources :reservations
+    member do
+      post :reserve
+    end
   end
-
-  post '/books/:id/reserve', to: 'books#reserve'
+  resources :reservations, only: [:index, :show]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -18,6 +19,5 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  root "reservations#index"
 end

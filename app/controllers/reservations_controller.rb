@@ -3,7 +3,7 @@ class ReservationsController < ApplicationController
 
   # GET /reservations or /reservations.json
   def index
-    @reservations = Reservation.all
+    @reservations = Reservation.includes(:user, book_copy: :book).all
   end
 
   # GET /reservations/1 or /reservations/1.json

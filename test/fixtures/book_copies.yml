@@ -2,8 +2,8 @@
 
 one:
   book: one
-  status: MyString
+  status: available
 
 two:
   book: two
-  status: MyString
+  status: checked_out

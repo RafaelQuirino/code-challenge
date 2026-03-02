@@ -1,5 +1,6 @@
 class BooksController < ApplicationController
-  before_action :set_book, only: %i[ show edit update destroy ]
+  allow_unauthenticated_access only: :reserve
+  before_action :set_book, only: %i[ show edit update destroy reserve ]
 
   # GET /books or /books.json
   def index
@@ -58,12 +59,19 @@ class BooksController < ApplicationController
   end
 
   def reserve
+    user = User.find_by(email_address: params[:email])
+    return render json: { error: "User not found" }, status: :not_found unless user
 
-    # Look up for the existence of the book, and the copy
-    @book = Book.find_by(name: params[:name])
+    available_copy = @book.book_copies.where.not(status: %w[reserved checked_out]).first
+    return render json: { error: "No available copies" }, status: :unprocessable_entity unless available_copy
 
-
-    render "Hello"
+    reservation = Reservation.new(user: user, book_copy: available_copy)
+    if reservation.save
+      available_copy.update!(status: "reserved")
+      render json: { message: "Book reserved", reservation_id: reservation.id }, status: :created
+    else
+      render json: { error: reservation.errors.full_messages }, status: :unprocessable_entity
+    end
   end
 
   private

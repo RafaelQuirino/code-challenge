@@ -6,6 +6,13 @@
   <%= link_to "Edit this book", edit_book_path(@book) %> |
   <%= link_to "Back to books", books_path %>
 
-  <%= button_to "Reserve this book", @book, method: :reserve %>
+  <hr>
+  <h3>Reserve this book</h3>
+  <%= form_with url: reserve_book_path(@book) do |f| %>
+    <%= f.label :email, "Your email" %>
+    <%= f.email_field :email %>
+    <%= f.submit "Reserve" %>
+  <% end %>
+
   <%= button_to "Destroy this book", @book, method: :delete %>
 </div>
